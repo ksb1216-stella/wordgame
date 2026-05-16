@@ -1,0 +1,234 @@
+/* 모든 요소에 대한 기본 스타일 초기화 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 1학년 아이들에게 어울리는 둥글둥글하고 따뜻한 폰트 및 배경 설정 */
+body {
+    font-family: 'Jua', 'Malgun Gothic', sans-serif; /* 배달의민족 주아체 폰트 적용 */
+    background-color: #fff9e6; /* 따뜻하고 부드러운 파스텔 옐로우 */
+    color: #5a4a42; /* 눈이 편안한 짙은 갈색 텍스트 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 게임이 진행되는 메인 컨테이너 */
+#app {
+    width: 100%;
+    max-width: 800px;
+    height: 100vh;
+    max-height: 600px;
+    background-color: #ffffff;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1); /* 입체감을 주는 그림자 */
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 화면 전환을 위한 공통 클래스 */
+.screen {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+}
+
+/* 현재 활성화된 화면만 보여주기 */
+.screen.active {
+    display: flex;
+    animation: fadeIn 0.8s ease-in-out; /* 부드럽게 나타나는 효과 */
+}
+
+/* 메인 제목 스타일 (아기자기하고 눈에 띄게) */
+.title {
+    font-size: 5.5rem; /* 나눔바른펜 폰트가 얇아서 크기를 더 키웠습니다 */
+    font-weight: 400; /* 나눔바른펜은 기본 굵기 사용 */
+    color: #ff8fa3; /* 파스텔 핑크 */
+    margin-bottom: 50px;
+    text-shadow: 3px 3px 0px #fff, 6px 6px 0px #ffd1dc; /* 귀여운 3D 효과 */
+    letter-spacing: 2px;
+}
+
+/* 시작 및 다시하기 버튼 스타일 */
+.btn {
+    background-color: #a0e8af; /* 파스텔 민트/그린 */
+    color: #333;
+    font-size: 3rem; /* 폰트 변경으로 크기 키움 */
+    font-family: 'Jua', sans-serif; /* 폰트 강제 재적용 */
+    font-weight: bold;
+    padding: 20px 50px;
+    border: none;
+    border-radius: 50px; /* 둥근 버튼 */
+    cursor: pointer;
+    box-shadow: 0 8px 0 #7bcc8d, 0 15px 20px rgba(0,0,0,0.1); /* 눌리는 느낌의 버튼 디자인 */
+    transition: all 0.15s ease;
+}
+
+/* 버튼에 마우스를 올렸을 때 */
+.btn:hover {
+    transform: translateY(2px);
+    box-shadow: 0 6px 0 #7bcc8d, 0 10px 15px rgba(0,0,0,0.1);
+}
+
+/* 버튼을 클릭할 때 */
+.btn:active {
+    transform: translateY(8px);
+    box-shadow: 0 0px 0 #7bcc8d;
+}
+
+/* =========================================
+   퀴즈 및 결과 화면 스타일 추가 
+   ========================================= */
+
+/* 하단 상태 표시줄 (진행 상황과 점수) */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 20px 30px;
+    background-color: rgba(255, 255, 255, 0.6); /* 투명하고 예쁜 박스 효과 */
+    border-radius: 20px;
+    margin-top: auto; /* 화면 아래로 밀어내기 */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.progress {
+    font-size: 3rem;
+    color: #5a4a42;
+}
+
+/* 점수 텍스트 */
+.score-board {
+    font-size: 3rem;
+    color: #ff9f43; 
+}
+
+/* 동물 이모지가 보여지는 가운데 영역 */
+.animal-display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+/* 이모지를 크고 뚜렷하게 (선생님 요청: 화면 중앙에 동물 이모지) */
+#animal-emoji {
+    font-size: 12rem; /* 아이들이 보기 좋게 아주 크게 설정 */
+    transition: all 0.5s ease; /* 그림자가 벗겨질 때 부드럽게 */
+    user-select: none;
+}
+
+/* 핵심 로직: 이모지를 검은 그림자로 만드는 클래스 */
+/* filter: brightness(0) 으로 이모지 색상을 완전히 검은색 실루엣으로 만듭니다. */
+#animal-emoji.shadow {
+    filter: brightness(0) drop-shadow(0 15px 15px rgba(0,0,0,0.15));
+}
+
+/* '딩동댕!' 글씨 효과 (시각 효과) */
+.feedback {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.8rem; /* 선생님 요청: 한 줄에 들어가도록 글자 크기 축소 */
+    font-weight: 900;
+    text-shadow: 4px 4px 0px #fff;
+    opacity: 0;
+    pointer-events: none; /* 클릭을 방해하지 않도록 처리 */
+    z-index: 10;
+    white-space: nowrap; /* 글자가 절대 줄바꿈되지 않도록 강제 설정 */
+}
+
+/* 피드백 애니메이션이 나타날 때 */
+.feedback.show {
+    animation: popInOut 1.5s ease forwards;
+}
+
+/* 보기 버튼 영역 */
+.choices {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+/* 보기 버튼 (파스텔 블루) */
+.choice-btn {
+    background-color: #8ce0f2;
+    color: #333;
+    font-size: 3rem; /* 폰트가 넓은 주아체 특성을 고려해 약간 조절 */
+    font-family: 'Jua', sans-serif;
+    padding: 15px 20px; /* 좌우 여백을 줄여서 글씨 들어갈 공간 확보 */
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #6bbdd1, 0 10px 10px rgba(0,0,0,0.1);
+    transition: all 0.15s ease;
+    flex: 1;
+    max-width: 250px; /* 세 글자가 충분히 들어가도록 너비 늘림 */
+    white-space: nowrap; /* 글씨가 절대 두 줄로 꺾이지 않고 한 줄로 고정되도록 함 */
+}
+
+.choice-btn:hover:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 4px 0 #6bbdd1, 0 6px 10px rgba(0,0,0,0.1);
+}
+
+.choice-btn:active:not(:disabled) {
+    transform: translateY(6px);
+    box-shadow: 0 0px 0 #6bbdd1;
+}
+
+/* 버튼이 비활성화되었을 때 (이미 클릭한 후 정답 확인 대기 중) */
+.choice-btn:disabled {
+    background-color: #e0e0e0;
+    box-shadow: 0 6px 0 #bdbdbd;
+    cursor: not-allowed;
+    color: #888;
+}
+
+/* 피드백 통통 튀는 애니메이션 */
+@keyframes popInOut {
+    0% { opacity: 0; transform: translate(-50%, -20%) scale(0.5); }
+    20% { opacity: 1; transform: translate(-50%, -60%) scale(1.2); }
+    80% { opacity: 1; transform: translate(-50%, -60%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -80%) scale(0.8); }
+}
+
+/* 결과 화면 제목 */
+.result-title {
+    font-size: 6rem;
+    color: #ff8fa3;
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 0px #fff, 6px 6px 0px #ffd1dc;
+}
+
+/* 결과 화면 최종 점수 */
+.final-score-board {
+    font-size: 4rem;
+    color: #ff9f43;
+    margin-bottom: 50px;
+}
+
+/* 서서히 나타나는 애니메이션 정의 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

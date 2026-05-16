@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>동물 그림자 퀴즈</title>
+    <!-- 귀여운 웹 폰트(배달의민족 주아체) 연결 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <!-- CSS 파일 연결 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 첫 메인 화면 시작 -->
+        <main id="main-screen" class="screen active">
+            <h1 class="title">동물 그림자 퀴즈</h1>
+            <button id="start-btn" class="btn">게임 시작</button>
+        </main>
+        <!-- // 첫 메인 화면 끝 -->
+        
+        <!-- 퀴즈 화면 시작 -->
+        <section id="quiz-screen" class="screen">
+            <!-- 중앙 동물 그림자 영역 -->
+            <div class="animal-display">
+                <span id="animal-emoji" class="shadow"></span>
+                <div id="feedback-msg" class="feedback"></div>
+            </div>
+            
+            <!-- 보기 버튼 3개가 들어갈 영역 -->
+            <div class="choices" id="choices-container"></div>
+            
+            <!-- 하단 상태 표시줄 (진행 상황과 점수) -->
+            <div class="status-bar">
+                <div class="progress">문제 <span id="progress-text">1</span> / 10</div>
+                <div class="score-board">점수: <span id="score">0</span>점</div>
+            </div>
+        </section>
+        <!-- // 퀴즈 화면 끝 -->
+        
+        <!-- 결과 화면 시작 -->
+        <section id="result-screen" class="screen">
+            <h1 class="result-title">참 잘했어요! 🌟</h1>
+            <div class="final-score-board">최종 점수: <span id="final-score">0</span>점</div>
+            <button id="restart-btn" class="btn">다시 하기</button>
+        </section>
+        <!-- // 결과 화면 끝 -->
+    </div>
+    
+    <!-- 자바스크립트 파일 연결 -->
+    <script src="app.js"></script>
+</body>
+</html>
